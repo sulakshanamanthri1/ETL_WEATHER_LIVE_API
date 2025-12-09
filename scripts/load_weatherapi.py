@@ -34,7 +34,7 @@ def load_to_supabase():
         values = [
             (
                 f"('{r['time']}', "
-                f"{r.get('temperature_c', 'NULL')}, "
+                f"{r.get('temperature_C', 'NULL')}, "
                 f"{r.get('humidity_percent', 'NULL')}, "
                 f"{r.get('wind_speed_kmph', 'NULL')}, "
                 f"'{r.get('city', 'Hyderabad')}', "
@@ -45,7 +45,7 @@ def load_to_supabase():
  
         insert_sql = (
             "INSERT INTO weather_data "
-            "(time, temperature_c, humidity_percent, wind_speed_kmph, city, extracted_at) "
+            "(time, temperature_C, humidity_percent, wind_speed_kmph, city, extracted_at) "
             f"VALUES {','.join(values)};"
         )
  
